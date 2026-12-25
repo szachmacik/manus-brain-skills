@@ -17,11 +17,22 @@ import json
 from datetime import datetime, timedelta, date
 from supabase import create_client
 
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://qhscjlfavyqkaplcwhxu.supabase.co")
-SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
+# Ten skrypt generuje przykładowe/syntetyczne rekordy. Domyślnie jest zablokowany,
+# aby przypadkowo nie zanieczyścić bazy produkcyjnej danymi testowymi.
+if os.environ.get("ALLOW_SYNTHETIC_SEED") != "true":
+    raise SystemExit(
+        "Seed zablokowany: ustaw ALLOW_SYNTHETIC_SEED=true tylko dla "
+        "oddzielnego środowiska testowego."
+    )
+
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip()
+SUPABASE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise SystemExit("Wymagane są SUPABASE_URL i SUPABASE_SERVICE_ROLE_KEY.")
+
 sb = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-now = datetime.utcnow()
+now = datetime.now().astimezone()
 
 # ─── 1. Domain Metrics (ostatnie 14 dni) ─────────────────────────────────────
 print("Seeding domain_metrics...")
