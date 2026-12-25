@@ -11,7 +11,7 @@ SELECT * FROM ai_read_knowledge('errors');
 SELECT * FROM ai_read_knowledge('apps');
 ```
 
-Anon key: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsZ2RoZmNvc3FqenJ1dG5jYmJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyMjM2OTIsImV4cCI6MjA4Nzc5OTY5Mn0.LoCU2qthc6dzHAPl6BPWmy6LLOnDMjPR6ObvBR549Lc`
+Klucz Supabase pobieraj wyłącznie ze zmiennej środowiskowej `SUPABASE_SERVICE_ROLE_KEY` (nie umieszczaj kluczy w repozytorium).
 
 ## Skills w tym repo
 
